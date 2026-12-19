@@ -58,8 +58,9 @@ const vaults = createVaultClient({ baseUrl: "http://mock", transport });
 | `deposit(id, amount)` | `POST /api/v1/vaults/{id}/deposit` | `{ tx_id }` |
 | `withdraw(id, shares)` | `POST /api/v1/vaults/{id}/withdraw` | `{ tx_id, queued }` |
 
-`amount` and `shares` must be positive finite numbers. Anything else throws a
-`validation` error before a request is sent.
+`amount` and `shares` must be finite numbers strictly greater than zero (the
+minimum accepted value is `1`; `0` and negative values are rejected). Anything
+else throws a `validation` error before a request is sent.
 
 ## Errors
 
